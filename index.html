@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTranscript - Professional YouTube to Text Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f0f0f; scroll-behavior: smooth; }
+        .glass-card { background: rgba(33, 33, 33, 0.8); backdrop-filter: blur(10px); }
+        .yt-gradient { background: linear-gradient(90deg, #FF0000 0%, #CC0000 100%); }
+    </style>
+</head>
+<body class="text-gray-100">
+
+    <header class="fixed top-0 w-full z-50 bg-[#0f0f0f]/90 border-b border-gray-800 backdrop-blur-md">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-red-600 p-1.5 rounded-lg">
+                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight italic uppercase">YOU<span class="text-red-500">TRANSCRIPT</span></h1>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                <a href="#how-it-works" class="hover:text-red-500 transition">How it Works</a>
+                <a href="#about" class="hover:text-red-500 transition">About Us</a>
+                <a href="#contact" class="hover:text-red-500 transition">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pt-32 pb-20 px-6 max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+            Magical <span class="text-red-600 text-shadow-lg">YouTube</span> <br> To Text Converter
+        </h2>
+        <p class="text-gray-400 text-lg mb-10">Instant transcription for your favorite videos.</p>
+
+        <div class="glass-card p-3 rounded-2xl border border-gray-800 flex flex-col md:flex-row gap-3 shadow-2xl mb-12">
+            <input type="text" id="ytUrl" placeholder="Enter YouTube URL..." class="flex-1 p-4 rounded-xl outline-none bg-[#121212] border border-gray-700 text-gray-200 focus:border-red-600">
+            <button onclick="startProcess()" class="yt-gradient text-white px-10 py-4 rounded-xl font-bold text-lg hover:scale-105 transition-transform">EXTRACT NOW</button>
+        </div>
+
+        <div id="resultArea" class="hidden text-left mb-24">
+    <div class="flex flex-wrap justify-between items-center mb-5 gap-4">
+        <h3 class="text-xl font-bold flex items-center gap-2">Result</h3>
+        
+        <div class="flex gap-4">
+            <span class="bg-gray-800 px-3 py-1 rounded-md text-xs font-mono">
+                Words: <span id="wordCount" class="text-red-500">0</span>
+            </span>
+            <span class="bg-gray-800 px-3 py-1 rounded-md text-xs font-mono">
+                Characters: <span id="charCount" class="text-red-500">0</span>
+            </span>
+        </div>
+
+        <div class="flex gap-4 ml-auto">
+            <button onclick="copyToClipboard()" class="text-gray-400 hover:text-white">Copy</button>
+            <button onclick="downloadAsPDF()" class="bg-white text-black px-4 py-2 rounded-lg font-bold text-sm">PDF</button>
+        </div>
+    </div>
+    <div id="output" class="bg-[#181818] p-8 rounded-3xl border border-gray-800 min-h-[300px] text-gray-300"></div>
+</div>
+
+        <section id="how-it-works" class="py-20 border-t border-gray-900">
+            <h3 class="text-3xl font-bold mb-12">How it Works</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-6 bg-[#151515] rounded-2xl border border-gray-800">
+                    <div class="text-red-500 text-2xl font-bold mb-4">01</div>
+                    <h4 class="font-bold mb-2">Paste Link</h4>
+                    <p class="text-gray-500 text-sm">Copy the YouTube video URL and paste it in the box above.</p>
+                </div>
+                <div class="p-6 bg-[#151515] rounded-2xl border border-gray-800">
+                    <div class="text-red-500 text-2xl font-bold mb-4">02</div>
+                    <h4 class="font-bold mb-2">Click Extract</h4>
+                    <p class="text-gray-500 text-sm">Our AI system analyzes the video and fetches the subtitles.</p>
+                </div>
+                <div class="p-6 bg-[#151515] rounded-2xl border border-gray-800">
+                    <div class="text-red-500 text-2xl font-bold mb-4">03</div>
+                    <h4 class="font-bold mb-2">Get Text</h4>
+                    <p class="text-gray-500 text-sm">Download your transcript as PDF or copy it to your clipboard.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 border-t border-gray-900 text-left">
+            <h3 class="text-3xl font-bold mb-6 text-center md:text-left">About Us</h3>
+            <div class="bg-[#151515] p-8 rounded-2xl border border-gray-800 leading-relaxed text-gray-400">
+                <p class="mb-4">Welcome to <span class="text-white font-bold">YouTranscript</span>, your number one source for all things YouTube transcription. We're dedicated to giving you the very best of conversion tools, with a focus on speed, accuracy, and ease of use.</p>
+                <p>Founded in 2026, our goal is to help content creators, students, and researchers save time by converting spoken words into readable text formats instantly.</p>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 border-t border-gray-900">
+            <h3 class="text-3xl font-bold mb-8">Contact Us</h3>
+            <div class="glass-card p-8 rounded-2xl border border-gray-800 max-w-lg mx-auto">
+                <form class="space-y-4">
+                    <input type="text" placeholder="Your Name" class="w-full p-4 rounded-xl bg-[#121212] border border-gray-700 focus:border-red-600 outline-none">
+                    <input type="email" placeholder="Your Email" class="w-full p-4 rounded-xl bg-[#121212] border border-gray-700 focus:border-red-600 outline-none">
+                    <textarea placeholder="Your Message" rows="4" class="w-full p-4 rounded-xl bg-[#121212] border border-gray-700 focus:border-red-600 outline-none"></textarea>
+                    <button type="button" class="w-full yt-gradient py-4 rounded-xl font-bold">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#0a0a0a] pt-20 pb-10 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16 text-left">
+            <div class="col-span-2">
+                <h1 class="text-2xl font-bold mb-4 italic uppercase">YOU<span class="text-red-500">TRANSCRIPT</span></h1>
+                <p class="text-gray-500 max-w-sm">The world's fastest tool to convert video into text. Perfect for SEO content writers, students, and creators.</p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4 uppercase text-xs tracking-widest text-red-500">Quick Links</h5>
+                <ul class="text-gray-500 space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white">Home</a></li>
+                    <li><a href="#about" class="hover:text-white">About Us</a></li>
+                    <li><a href="#contact" class="hover:text-white">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4 uppercase text-xs tracking-widest text-red-500">Social</h5>
+                <ul class="text-gray-500 space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white">YouTube</a></li>
+                    <li><a href="#" class="hover:text-white">Twitter</a></li>
+                    <li><a href="#" class="hover:text-white">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center text-gray-700 text-xs border-t border-gray-900 pt-8">
+            &copy; 2026 YouTranscript.com | Designed for Excellence
+        </div>
+    </footer>
+
+    <script>
+        async function startProcess() {
+    const urlInput = document.getElementById('ytUrl').value;
+    const output = document.getElementById('output');
+    const resultArea = document.getElementById('resultArea');
+    const wordCount = document.getElementById('wordCount');
+    const charCount = document.getElementById('charCount');
+
+    if (!urlInput) { alert("Please paste a link first!"); return; }
+    
+    resultArea.classList.remove('hidden');
+    output.innerHTML = `<span class="text-red-500 animate-pulse font-bold text-center block w-full text-xl">🔍 EXTRACTING TRANSCRIPT...</span>`;
+    
+    // Counter ko shuru mein zero karein
+    wordCount.innerText = "0";
+    charCount.innerText = "0";
+
+    try {
+        const res = await fetch(`http://127.0.0.1:5000/get_transcript?url=${encodeURIComponent(urlInput)}`);
+        const data = await res.json();
+        
+        if (data.transcript) {
+            const text = data.transcript;
+            output.innerText = text;
+
+            // Character count update
+            charCount.innerText = text.length;
+
+            // Word count update
+            const words = text.trim().split(/\s+/).filter(w => w.length > 0);
+            wordCount.innerText = words.length;
+
+        } else {
+            output.innerText = "Error: " + data.error;
+        }
+    } catch (err) {
+        output.innerText = "Connection Error! Check if main.py is running.";
+    }
+}
+        // Data milne ke baad ye logic chalega
+if (data.transcript) {
+    output.innerText = data.transcript;
+    
+    // Character aur Word count calculate karna
+    const text = data.transcript;
+    document.getElementById('charCount').innerText = text.length;
+    document.getElementById('wordCount').innerText = text.trim().split(/\s+/).length;
+}
+        function copyToClipboard() { navigator.clipboard.writeText(document.getElementById('output').innerText); alert("Copied!"); }
+        function downloadAsPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const text = document.getElementById('output').innerText;
+            const splitText = doc.splitTextToSize(text, 180);
+            doc.text(splitText, 10, 10);
+            doc.save("transcript.pdf");
+        }
+    </script>
+</body>
+</html>
